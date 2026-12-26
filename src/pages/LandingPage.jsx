@@ -1,269 +1,302 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import {
+  FaArrowRight,
+  FaEnvelope,
+  FaGithub,
+  FaLinkedinIn,
+  FaMapMarkerAlt,
+} from 'react-icons/fa';
+import { profile, marqueeLogos } from '../data/portfolio.js';
+import { useReducedMotion, useScrolled } from '../hooks/useMotion.js';
+import Reveal from '../components/Reveal.jsx';
+import CountUp from '../components/CountUp.jsx';
+import { TechBadge, TechIcon } from '../components/TechLogo.jsx';
+import About from './About.jsx';
+import Experience from './Experience.jsx';
+import Education from './Education.jsx';
+import Skills from './Skills.jsx';
+import Projects from './Projects.jsx';
+import Certifications from './Certifications.jsx';
+import Contacts from './Contacts.jsx';
+import Leago from '../assets/Leago.jpeg';
 
-import { FaJava, FaReact, FaJs, FaComments } from "react-icons/fa";
-import { SiPython } from "react-icons/si";
+const locationParts = profile.location.split(', ');
 
-import python101 from "../assets/python-101.png";
-import backend from "../assets/Backend-ICEP.jpeg";
-import Leago from "../assets/Leago.jpeg";
-
-const LandingPage = () => {
-  const navigate = useNavigate();
-
-  const professions = ["Full-Stack Software Developer", "UI/UX Designer"];
-  const [displayedText, setDisplayedText] = useState("");
-  const [currentProfessionIndex, setCurrentProfessionIndex] = useState(0);
+function TypingInterests() {
+  const reducedMotion = useReducedMotion();
+  const [displayed, setDisplayed] = useState(reducedMotion ? profile.interests[0] : '');
+  const [index, setIndex] = useState(0);
   const [typing, setTyping] = useState(true);
 
-  const [chatOpen, setChatOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedCert, setSelectedCert] = useState(null);
-
-  
   useEffect(() => {
-    const currentProfession = professions[currentProfessionIndex];
-    let timeout;
+    if (reducedMotion) return undefined;
+    const current = profile.interests[index];
+    let timer;
 
     if (typing) {
-      if (displayedText.length < currentProfession.length) {
-        timeout = setTimeout(() => {
-          setDisplayedText(currentProfession.slice(0, displayedText.length + 1));
-        }, 120);
+      if (displayed.length < current.length) {
+        timer = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 70);
       } else {
-        timeout = setTimeout(() => setTyping(false), 900);
+        timer = setTimeout(() => setTyping(false), 1700);
       }
+    } else if (displayed.length > 0) {
+      timer = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35);
     } else {
-      if (displayedText.length > 0) {
-        timeout = setTimeout(() => {
-          setDisplayedText(displayedText.slice(0, -1));
-        }, 80);
-      } else {
-        setCurrentProfessionIndex((prev) => (prev + 1) % professions.length);
+      timer = setTimeout(() => {
+        setIndex((prev) => (prev + 1) % profile.interests.length);
         setTyping(true);
-      }
+      }, 180);
     }
 
-    return () => clearTimeout(timeout);
-  }, [displayedText, typing, currentProfessionIndex]);
-
-  
-  const languages = [
-    { name: "JavaScript", icon: <FaJs className="text-yellow-400" />, level: "Advanced" },
-    { name: "Java", icon: <FaJava className="text-orange-500" />, level: "Intermediate" },
-    { name: "Python", icon: <SiPython className="text-blue-500" />, level: "Beginner" },
-    { name: "React JS", icon: <FaReact className="text-cyan-500" />, level: "Intermediate" },
-  ];
-
-  const projects = [
-    {
-      title: "Ervosmart Website",
-      description: "Landscaping & horticulture e-commerce platform.",
-      link: "https://ervosmart.co.za/",
-    },
-    {
-      title: "Musa Property Solutions",
-      description: "Property Investment and real estate platform.",
-      link: "https://musapropertysolutions.co.za/",
-    },  {
-      title: "Lumora App",
-      description: "Industry AR & AI-powered document analysis application.",
-      link: "#",
-    },
-  ];
-
-  const certifications = [
-    {
-      name: "Backend Developer",
-      issuer: "ICEP",
-      date: "November 2025",
-      image: backend,
-    },
-    {
-      name: "Python 101 for Data Science",
-      issuer: "IBM SkillsBuild",
-      date: "March 2025",
-      image: python101,
-    },
-  ];
-
+    return () => clearTimeout(timer);
+  }, [displayed, typing, index, reducedMotion]);
 
   return (
-    <div className="w-full text-gray-800">
+    <span className="inline-flex items-center min-h-[1.6em]">
+      <span className="text-primary font-semibold">{displayed}</span>
+      {!reducedMotion && (
+        <span className="ml-0.5 inline-block w-[2px] h-[1.1em] bg-primary/70 rounded-full animate-pulse align-middle" aria-hidden="true" />
+      )}
+    </span>
+  );
+}
 
-   
-      <section className="bg-gray-50 py-28 text-center px-6">
-        <h1 className="text-5xl font-extrabold mb-3 text-gray-900">
-          Shalang Leago
-        </h1>
-        <p className="text-xl text-blue-600 font-semibold mb-6 h-8">
-          {displayedText}<span className="animate-pulse">|</span>
-        </p>
-        <p className="max-w-2xl mx-auto text-gray-700 text-lg mb-8">
-          Final-year Software Developer focused on building scalable, modern,
-          and user-centered web & mobile applications.
-        </p>
+const floatingIcons = [
+  { id: 'react', className: 'top-[10%] -left-2 sm:-left-8 anim-float' },
+  { id: 'python', className: 'top-[18%] -right-2 sm:-right-6 anim-float-slow delay-1' },
+  { id: 'nodejs', className: 'bottom-[24%] -left-4 sm:-left-10 anim-float-slow delay-2' },
+  { id: 'mysql', className: 'bottom-[10%] -right-1 sm:-right-4 anim-float delay-3' },
+];
 
-        <div className="flex justify-center gap-4">
-          <button
-            onClick={() => navigate("/contacts")}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
-          >
-            Contact Me
-          </button>
-          <button className="border border-blue-600 text-blue-600 px-6 py-2 rounded-lg hover:bg-blue-600 hover:text-white transition">
-            View Resume
-          </button>
-        </div>
-      </section>
+const stats = [
+  { end: 2, suffix: '', label: 'Internship roles' },
+  { end: 6, suffix: '+', label: 'Career interests' },
+  { end: 15, suffix: '+', label: 'Technologies' },
+];
 
-      
-      <section className="bg-white py-20 px-6">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
-          <div>
-            <h2 className="text-3xl font-bold mb-6 text-gray-900">About Me</h2>
+const Hero = () => (
+  <section id="home" aria-label="Introduction" className="bg-hero relative pt-[76px]">
+    <div className="blob anim-blob w-[420px] h-[420px] bg-[#ddd6fe]/50 top-24 -right-24" aria-hidden="true" />
+    <div className="blob anim-blob delay-2 w-[320px] h-[320px] bg-[#bfdbfe]/50 bottom-20 -left-16" aria-hidden="true" />
+    <div className="blob anim-pulse-soft w-[220px] h-[220px] bg-[#ffd9cc]/50 top-[45%] left-[45%]" aria-hidden="true" />
+    <div className="absolute top-28 left-[8%] w-4 h-4 rounded-full bg-[#c4b5fd] anim-float hidden md:block" aria-hidden="true" />
+    <div className="absolute top-40 right-[12%] w-3 h-3 rounded-full bg-[#93c5fd] anim-float-slow delay-1 hidden md:block" aria-hidden="true" />
+    <div className="absolute bottom-40 left-[48%] w-5 h-5 rounded-[6px] rotate-12 bg-[#fecaca] anim-float-spin delay-2 hidden md:block" aria-hidden="true" />
+    <div className="dot-pattern absolute bottom-0 right-0 w-56 h-56 opacity-30 pointer-events-none" aria-hidden="true" />
 
-            <p className="text-gray-700 mb-4 leading-relaxed">
-              I am a passionate Software Developer with strong interests in
-              backend systems, modern frontend frameworks, and UI/UX design.
-            </p>
-
-            <p className="text-gray-700 mb-3">
-              <span className="font-semibold text-gray-900">Lumora App:</span>{" "}
-              Industry project with FluidIntellect where I worked as a backend
-              developer using Python Flask.
-            </p>
-
-            <p className="text-gray-700 mb-3">
-              <span className="font-semibold text-gray-900">WIL Project:</span>{" "}
-              Backend development using Node.js & Express, transitioned into
-              React JS frontend and system demo design using Figma.
-            </p>
-
-            <p className="text-gray-700">
-              <span className="font-semibold text-gray-900">Freelance:</span>{" "}
-              WordPress website development and Canva lookbook designs at WebMax.
-            </p>
-          </div>
-
-          <img
-            src={Leago}
-            alt="Shalang Leago"
-            className="rounded-2xl shadow-lg w-80 mx-auto"
-          />
-        </div>
-      </section>
-
-      
-      <section className="bg-gray-50 py-20 px-6 text-center">
-        <h2 className="text-3xl font-bold mb-10 text-gray-900">
-          Languages & Skills
-        </h2>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
-          {languages.map((lang, i) => (
-            <div
-              key={i}
-              className="bg-white p-6 rounded-xl shadow hover:shadow-xl transition"
-            >
-              <div className="text-5xl mb-3">{lang.icon}</div>
-              <h4 className="font-semibold text-gray-900">{lang.name}</h4>
-              <span className="mt-2 inline-block text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
-                {lang.level}
+    <div className="shell relative">
+      <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-8 items-center min-h-[calc(100svh-76px)] py-12 lg:py-10">
+        <div className="relative z-10">
+          <Reveal>
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/80 border border-[#e6e0f8] shadow-[0_4px_14px_-8px_rgba(31,35,71,0.15)] mb-7">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-[#34c9a3] opacity-60 animate-ping" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#34c9a3]" />
+              </span>
+              <span className="text-[12px] font-semibold text-ink-soft">
+                Open to graduate &amp; entry-level opportunities
               </span>
             </div>
-          ))}
+          </Reveal>
+
+          <Reveal delay={70}>
+            <p className="eyebrow mb-4">Hello, I&apos;m</p>
+            <h1 className="heading-xl">
+              {profile.firstName}{' '}
+              <span className="gradient-text">{profile.lastName}</span>
+              <span className="text-[#ff9f8a]">.</span>
+            </h1>
+          </Reveal>
+
+          <Reveal delay={140}>
+            <p className="mt-5 font-display text-xl sm:text-2xl font-bold text-ink-soft">
+              {profile.title}
+            </p>
+            <p className="mt-3 text-base sm:text-lg text-ink-soft max-w-xl leading-relaxed">
+              <span className="text-ink-muted">Interested in </span>
+              <TypingInterests />
+            </p>
+          </Reveal>
+
+          <Reveal delay={210}>
+            <p className="mt-6 body-text max-w-xl text-[1rem] sm:text-[1.05rem]">
+              {profile.intro}
+            </p>
+          </Reveal>
+
+          <Reveal delay={280}>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a href="#projects" className="btn btn-primary">
+                Explore My Work
+                <FaArrowRight size={14} />
+              </a>
+              <a href="#contact" className="btn btn-outline">
+                Contact Me
+                <FaEnvelope size={14} />
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={340}>
+            <div className="mt-10 flex flex-wrap items-center gap-5">
+              <div className="flex items-center gap-3">
+                <a
+                  href={profile.contact.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-[#e6e0f8] text-ink-soft hover:text-primary hover:border-[#cfc3f8] hover:-translate-y-1 shadow-sm transition-all duration-200"
+                >
+                  <FaGithub size={20} />
+                </a>
+                <a
+                  href={profile.contact.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-[#e6e0f8] text-ink-soft hover:text-[#0A66C2] hover:border-[#b9d7f5] hover:-translate-y-1 shadow-sm transition-all duration-200"
+                >
+                  <FaLinkedinIn size={19} />
+                </a>
+                <a
+                  href={profile.contact.gmailCompose}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Email me"
+                  title="Send me an email"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-[#e6e0f8] text-ink-soft hover:text-primary hover:border-[#cfc3f8] hover:-translate-y-1 shadow-sm transition-all duration-200"
+                >
+                  <FaEnvelope size={18} />
+                </a>
+              </div>
+              <span className="hidden sm:block w-px h-8 bg-[#ddd6ee]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-sm text-ink-muted">
+                <FaMapMarkerAlt className="text-[#c4b5fd]" size={14} />
+                <span>Tshwane University of Technology</span>
+              </div>
+            </div>
+          </Reveal>
         </div>
 
-        <a href="/languages" className="inline-block mt-8 text-blue-600 font-medium hover:underline">
-          View more →
-        </a>
-      </section>
+        <Reveal delay={160} className="relative flex justify-center lg:justify-end">
+          <div className="relative w-full max-w-[440px] mx-auto">
+            <div className="absolute -top-6 -right-4 sm:-right-8 w-28 h-28 rounded-full border-[3px] border-[#ddd6fe] anim-float-slow" aria-hidden="true" />
+            <div className="absolute -bottom-4 -left-4 sm:-left-8 w-20 h-20 rounded-2xl bg-[#fde8e1] rotate-12 anim-float delay-1" aria-hidden="true" />
+            <div className="absolute top-1/2 -left-10 w-16 h-16 rounded-full bg-[#dbeafe]/70 anim-pulse-soft hidden sm:block" aria-hidden="true" />
 
-      
-      <section className="bg-white py-20 px-6 text-center">
-        <h2 className="text-3xl font-bold mb-10 text-gray-900">Projects</h2>
+            <div className="absolute top-8 -right-6 sm:-right-12 w-[62%] h-[68%] rounded-3xl rotate-6 bg-gradient-to-br from-[#ebe6ff] via-[#dbeafe] to-[#fce7f3] hidden sm:block anim-float-slow delay-2" aria-hidden="true" />
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {projects.map((proj, i) => (
-            <a
-              key={i}
-              href={proj.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gray-50 p-6 rounded-xl shadow hover:shadow-xl text-left transition"
-            >
-              <h4 className="text-blue-700 font-semibold mb-2">
-                {proj.title}
-              </h4>
-              <p className="text-gray-700 text-sm">{proj.description}</p>
-            </a>
-          ))}
-        </div>
+            {floatingIcons.map((item) => (
+              <div
+                key={item.id}
+                className={`absolute z-20 hidden sm:flex items-center justify-center w-14 h-14 rounded-2xl bg-white border border-[#ece8f8] shadow-[0_10px_24px_-10px_rgba(31,35,71,0.25)] ${item.className}`}
+                aria-hidden="true"
+              >
+                <TechIcon id={item.id} size={28} />
+              </div>
+            ))}
 
-        <a href="/projects" className="inline-block mt-8 text-blue-600 font-medium hover:underline">
-          View more →
-        </a>
-      </section>
+            <div className="portrait-frame">
+              <div className="rounded-[1.45rem] overflow-hidden bg-[#efeaff] aspect-[4/5]">
+                <img
+                  src={Leago}
+                  alt="Portrait of Shalang Leago"
+                  className="w-full h-full object-cover object-top"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
 
-      
-      <section className="bg-gray-50 py-20 px-6 text-center">
-        <h2 className="text-3xl font-bold mb-10 text-gray-900">Certifications</h2>
+            <div className="float-badge absolute -left-2 sm:-left-10 bottom-20 px-4 py-3 anim-float-slow z-20">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-primary mb-0.5">Currently</p>
+              <p className="text-[13px] font-bold text-ink leading-snug">Advanced Diploma</p>
+              <p className="text-[11px] text-ink-muted">Computer Science</p>
+            </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {certifications.map((cert, i) => (
-            <div
-              key={i}
-              onClick={() => {
-                setSelectedCert(cert);
-                setModalOpen(true);
-              }}
-              className="cursor-pointer bg-white p-6 rounded-xl shadow hover:shadow-xl transition"
-            >
-              <h4 className="text-blue-700 font-semibold">{cert.name}</h4>
-              <p className="text-gray-700 text-sm">{cert.issuer}</p>
-              <p className="text-gray-500 text-xs">{cert.date}</p>
+            <div className="float-badge absolute -right-2 sm:-right-8 top-16 px-4 py-3 anim-float delay-2 z-20">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#e86a5a] mb-0.5">Based in</p>
+              <p className="text-[13px] font-bold text-ink leading-snug">{locationParts.slice(0, 2).join(', ')}</p>
+              <p className="text-[11px] text-ink-muted">{locationParts[2]}</p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
+      <Reveal delay={100} className="pb-10">
+        <div className="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl">
+          {stats.map((stat) => (
+            <div key={stat.label} className="bg-white/70 backdrop-blur-sm border border-[#ebe7f8] rounded-2xl px-4 sm:px-6 py-4 text-center sm:text-left">
+              <p className="font-display text-2xl sm:text-3xl font-extrabold text-primary">
+                <CountUp end={stat.end} suffix={stat.suffix} />
+              </p>
+              <p className="text-[12px] sm:text-[13px] font-medium text-ink-muted mt-1 leading-snug">{stat.label}</p>
             </div>
           ))}
         </div>
-      </section>
+      </Reveal>
+    </div>
 
-      
-      {modalOpen && selectedCert && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 relative">
-            <button
-              onClick={() => setModalOpen(false)}
-              className="absolute top-4 right-4 text-2xl font-bold text-gray-600 hover:text-gray-900"
-            >
-              ×
-            </button>
-
-            <h3 className="text-2xl font-bold text-blue-700 mb-2">
-              {selectedCert.name}
-            </h3>
-            <p className="text-gray-700">{selectedCert.issuer}</p>
-            <p className="text-gray-500 text-sm mb-4">{selectedCert.date}</p>
-
-            <img
-              src={selectedCert.image}
-              alt={selectedCert.name}
-              className="w-full rounded-lg border"
-            />
-          </div>
+    <div className="relative border-y border-[#e9e4f7] bg-white/70 backdrop-blur-sm py-5">
+      <div className="shell mb-3 flex items-center justify-between gap-4">
+        <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-ink-muted">Technologies I work with</p>
+        <span className="hidden sm:inline-flex text-[11px] font-semibold text-primary bg-[#f3f0ff] px-3 py-1 rounded-full">Real tools, real projects</span>
+      </div>
+      <div className="marquee">
+        <div className="marquee-track">
+          {[...marqueeLogos, ...marqueeLogos].map((id, index) => (
+            <TechBadge key={`${id}-${index}`} id={id} size={20} className="!py-2.5 !px-4 !rounded-2xl bg-white shadow-sm" />
+          ))}
         </div>
-      )}
+      </div>
+    </div>
+  </section>
+);
 
-      
-      <button
-        onClick={() => setChatOpen(!chatOpen)}
-        className="fixed bottom-6 right-6 bg-blue-600 p-4 rounded-full text-white shadow-lg hover:bg-blue-700 transition"
+const Portfolio = () => {
+  const scrolled = useScrolled(500);
+
+  useEffect(() => {
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      }
+    }
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-paper text-ink font-sans">
+      <a
+        href="#about"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white focus:text-primary focus:rounded-lg focus:shadow-lg"
       >
-        <FaComments size={24} />
-      </button>
+        Skip to content
+      </a>
 
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Education />
+        <Skills />
+        <Projects />
+        <Certifications />
+        <Contacts />
+      </main>
+
+      <a
+        href="#contact"
+        aria-label="Go to contact section"
+        className={`fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-[#6d4de3] to-[#5a8af2] text-white font-display text-sm font-bold shadow-[0_14px_30px_-10px_rgba(109,77,227,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_36px_-10px_rgba(109,77,227,0.75)] ${
+          scrolled ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0 pointer-events-none'
+        }`}
+      >
+        <FaEnvelope size={15} />
+        <span className="hidden sm:inline">Let&apos;s talk</span>
+      </a>
     </div>
   );
 };
 
-export default LandingPage;
+export default Portfolio;

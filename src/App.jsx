@@ -1,30 +1,26 @@
-import { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Header from './pages/Header.jsx';
-import LandingPage from './pages/LandingPage.jsx';
-import About from './pages/About.jsx';
-import Languages from './pages/Languages.jsx';
-import Projects from './pages/Projects.jsx';
-import Contacts from './pages/Contacts.jsx';
+import Portfolio from './pages/LandingPage.jsx';
 import Footer from './pages/Footer.jsx';
 
+function LegacyRedirect({ hash }) {
+  return <Navigate to={`/#${hash}`} replace />;
+}
+
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <Router basename="/portfolio/">
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Header />
-
       <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/languages" element={<Languages />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/contacts" element={<Contacts />} />
+        <Route path="/" element={<Portfolio />} />
+        <Route path="/about" element={<LegacyRedirect hash="about" />} />
+        <Route path="/languages" element={<LegacyRedirect hash="skills" />} />
+        <Route path="/projects" element={<LegacyRedirect hash="projects" />} />
+        <Route path="/contacts" element={<LegacyRedirect hash="contact" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-
       <Footer />
-    </Router>
+    </BrowserRouter>
   );
 }
 
