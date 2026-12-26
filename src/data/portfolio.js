@@ -398,7 +398,7 @@ export const featuredProjects = [
     ],
     stack: ['JavaScript', 'React', 'Node.js', 'Express.js', 'MySQL', 'Sequelize', 'Tailwind CSS'],
     logos: ['javascript', 'react', 'nodejs', 'express', 'mysql', 'tailwind'],
-    preview: 'municipalhub',
+    screenshot: null,
     accent: 'lavender',
   },
   {
@@ -415,7 +415,7 @@ export const featuredProjects = [
     ],
     stack: ['Python', 'Flask', 'API Development', 'Application Architecture'],
     logos: ['python'],
-    preview: 'fluidintellect',
+    screenshot: null,
     accent: 'blue',
   },
   {
@@ -434,7 +434,7 @@ export const featuredProjects = [
     ],
     stack: ['React', 'Vite', 'JavaScript', 'Node.js', 'Express.js', 'MySQL', 'Sequelize', 'JWT', 'Tailwind CSS'],
     logos: ['react', 'javascript', 'nodejs', 'express', 'mysql', 'tailwind'],
-    preview: 'iamwithyou',
+    screenshot: null,
     accent: 'peach',
     status: 'Under development',
   },
@@ -450,8 +450,7 @@ export const additionalProjects = [
     stack: ['Java'],
     logos: ['java'],
     theme: 'lavender',
-    preview: 'library',
-    hoverNote: 'Books, students and lending in a Java desktop app',
+    screenshot: null,
   },
   {
     id: 'lookbooks',
@@ -462,8 +461,7 @@ export const additionalProjects = [
     stack: ['Canva'],
     logos: ['canva'],
     theme: 'peach',
-    preview: 'lookbooks',
-    hoverNote: 'Layout and visual design for company lookbooks',
+    screenshot: null,
   },
   {
     id: 'presentation-designs',
@@ -474,8 +472,7 @@ export const additionalProjects = [
     stack: ['Canva'],
     logos: ['canva'],
     theme: 'blue',
-    preview: 'presentations',
-    hoverNote: 'Visually structured slide designs for clients',
+    screenshot: null,
   },
   {
     id: 'uiux-designs',
@@ -486,8 +483,7 @@ export const additionalProjects = [
     stack: ['Figma'],
     logos: ['figma'],
     theme: 'mint',
-    preview: 'uiux',
-    hoverNote: 'Interface and experience designs for web and mobile',
+    screenshot: null,
   },
 ];
 
