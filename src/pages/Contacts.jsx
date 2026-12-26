@@ -27,20 +27,24 @@ const contactCards = [
   {
     icon: FaLinkedinIn,
     label: 'LinkedIn',
-    value: profile.contact.linkedinLabel,
     href: profile.contact.linkedin,
+    ariaLabel: 'LinkedIn profile',
+    title: 'Visit my LinkedIn profile',
     color: '#0A66C2',
     bg: '#ebf3ff',
     external: true,
+    hideValue: true,
   },
   {
     icon: FaGithub,
     label: 'GitHub',
-    value: profile.contact.githubLabel,
     href: profile.contact.github,
+    ariaLabel: 'GitHub profile',
+    title: 'Visit my GitHub profile',
     color: '#24292F',
     bg: '#f5f5f7',
     external: true,
+    hideValue: true,
   },
 ];
 
@@ -120,16 +124,18 @@ const Contacts = () => {
                       rel={item.external ? 'noopener noreferrer' : undefined}
                       aria-label={item.ariaLabel}
                       title={item.title}
-                      className="card card-lift p-5 flex items-start gap-4 group"
+                      className="card card-lift p-5 min-h-[105px] flex items-start gap-4 group"
                     >
                       <div className="icon-box flex-shrink-0" style={{ backgroundColor: item.bg, color: item.color }}>
                         <Icon size={18} />
                       </div>
-                      <div className="min-w-0">
+                      <div className={item.hideValue ? 'min-w-0 self-center' : 'min-w-0'}>
                         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">{item.label}</p>
-                        <p className="text-[14px] font-semibold text-ink mt-1 break-words group-hover:text-primary transition-colors">
-                          {item.value}
-                        </p>
+                        {!item.hideValue && (
+                          <p className="text-[14px] font-semibold text-ink mt-1 break-words group-hover:text-primary transition-colors">
+                            {item.value}
+                          </p>
+                        )}
                       </div>
                     </a>
                   );

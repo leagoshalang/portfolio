@@ -38,9 +38,7 @@ export const profile = {
     phone: '+27 64 625 8512',
     phoneHref: 'tel:+27646258512',
     linkedin: 'https://www.linkedin.com/in/shalangleago',
-    linkedinLabel: 'linkedin.com/in/shalangleago',
-    github: 'https://github.com/shalang',
-    githubLabel: 'github.com/shalang',
+    github: 'https://github.com/leagoshalang',
   },
 };
 
@@ -274,8 +272,12 @@ export const experience = [
           'Troubleshooting basic website issues.',
         ],
       },
+      {
+        title: 'Client Design Work',
+        points: ['Created a lookbook for a WebMax client.'],
+      },
     ],
-    exposure: ['WordPress', 'Responsive Design', 'Navigation & UX'],
+    exposure: ['WordPress', 'Responsive Design', 'Navigation & UX', 'Lookbook Design'],
   },
 ];
 
@@ -455,9 +457,9 @@ export const additionalProjects = [
   {
     id: 'lookbooks',
     title: 'Lookbooks',
-    category: 'Design',
-    description: 'Designed company lookbooks.',
-    role: 'Company lookbook design',
+    category: 'WebMax',
+    description: 'Designed a lookbook for a WebMax client.',
+    role: 'Client lookbook design at WebMax',
     stack: ['Canva'],
     logos: ['canva'],
     theme: 'peach',
