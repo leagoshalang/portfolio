@@ -1,4 +1,4 @@
-import { FaBriefcase, FaCalendarAlt, FaCheckCircle, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaBriefcase, FaCalendarAlt, FaCheckCircle, FaExternalLinkAlt, FaMapMarkerAlt } from 'react-icons/fa';
 import SectionHeading from '../components/SectionHeading.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { TechIcon } from '../components/TechLogo.jsx';
@@ -32,6 +32,16 @@ const Experience = () => (
         <div className="space-y-8">
           {experience.map((role, index) => {
             const photo = rolePhotos[role.id];
+            const PhotoTag = photo && role.liveSite ? 'a' : 'div';
+            const photoProps = photo && role.liveSite
+              ? {
+                  href: role.liveSite,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                  'aria-label': 'View ErvoSmart Landscaping live website',
+                  title: 'View ErvoSmart Landscaping live website',
+                }
+              : {};
             return (
               <Reveal key={role.id} delay={index * 120} className="relative">
                 <span className={`timeline-dot ${role.status === 'Current' ? 'active' : ''}`} aria-hidden="true" />
@@ -83,7 +93,7 @@ const Experience = () => (
                     </div>
 
                     {photo && (
-                      <div className="hidden lg:block relative rounded-2xl overflow-hidden h-28 border border-[#ebe7f8] shadow-sm group/photo">
+                      <PhotoTag {...photoProps} className="hidden lg:block relative rounded-2xl overflow-hidden h-28 border border-[#ebe7f8] shadow-sm group/photo">
                         <img
                           src={photo.src}
                           alt={photo.alt}
@@ -101,7 +111,7 @@ const Experience = () => (
                             <TechIcon id={role.logo} size={14} />
                           </span>
                         )}
-                      </div>
+                      </PhotoTag>
                     )}
                   </div>
 
@@ -179,6 +189,23 @@ const Experience = () => (
                               {item}
                             </span>
                           ))}
+                        </div>
+                      )}
+
+                      {role.liveSite && (
+                        <div className="mt-5 pt-4 border-t border-[#efebfa] flex flex-wrap items-center gap-3">
+                          <a
+                            href={role.liveSite}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-outline !py-2 !px-4 !text-[12px]"
+                            aria-label="View ErvoSmart Landscaping live website"
+                            title="View ErvoSmart Landscaping live website"
+                          >
+                            <FaExternalLinkAlt size={12} />
+                            View Live Site
+                          </a>
+                          <span className="text-[11px] text-ink-muted">ervosmart.co.za</span>
                         </div>
                       )}
                     </>

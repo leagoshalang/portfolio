@@ -1,4 +1,4 @@
-import { FaBook, FaChalkboard, FaFlask, FaLayerGroup, FaPalette, FaRobot } from 'react-icons/fa';
+import { FaBook, FaChalkboard, FaFlask, FaGithub, FaLayerGroup, FaPalette, FaRobot } from 'react-icons/fa';
 import SectionHeading from '../components/SectionHeading.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { TechIcon } from '../components/TechLogo.jsx';
@@ -401,6 +401,23 @@ function ProjectCard({ project, index }) {
                 ))}
               </div>
             </div>
+
+            {project.repo && (
+              <div className="mt-5 pt-4 border-t border-[#efebfa] flex flex-wrap items-center gap-3">
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline !py-2 !px-4 !text-[12px]"
+                  aria-label={`View ${project.title} code on GitHub`}
+                  title={`View ${project.title} code on GitHub`}
+                >
+                  <FaGithub size={14} />
+                  View Code
+                </a>
+                {project.repoNote && <span className="text-[11px] text-ink-muted">{project.repoNote}</span>}
+              </div>
+            )}
           </div>
         </div>
       </article>

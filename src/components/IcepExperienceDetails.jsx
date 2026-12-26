@@ -6,6 +6,7 @@ import {
   FaCodeBranch,
   FaCogs,
   FaEnvelope,
+  FaGithub,
   FaLayerGroup,
   FaPlug,
   FaUsers,
@@ -80,6 +81,19 @@ export default function IcepExperienceDetails({ role }) {
           <span className="text-[12px] font-medium text-ink-muted">
             APIs · React screens · Frontend/backend integration · Tools &amp; practices
           </span>
+        )}
+        {role.repo && (
+          <a
+            href={role.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline !py-2.5 !text-[13px]"
+            aria-label="View MunicipalHub code on GitHub"
+            title="View MunicipalHub code on GitHub"
+          >
+            <FaGithub size={15} />
+            View Code
+          </a>
         )}
       </div>
 

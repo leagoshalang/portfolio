@@ -94,6 +94,7 @@ export const experience = [
     role: 'Software Developer Intern',
     organisation: 'ICEP',
     location: 'Project: MunicipalHub',
+    repo: 'https://github.com/ICEP-DEV/IntelligentServices.Server/tree/server/',
     period: 'August 2025 – January 2026',
     status: 'Completed',
     context: 'Internship project · Collaborative software development',
@@ -245,6 +246,7 @@ export const experience = [
     role: 'WordPress Website Developer',
     organisation: 'WebMax',
     location: 'Online / Freelance',
+    liveSite: 'https://ervosmart.co.za/',
     period: 'January 2025 – January 2026',
     duration: '1 Year',
     status: 'Completed',
@@ -383,6 +385,8 @@ export const featuredProjects = [
     id: 'municipalhub',
     title: 'MunicipalHub',
     context: 'ICEP Internship Project · August 2025 – January 2026',
+    repo: 'https://github.com/ICEP-DEV/IntelligentServices.Server/tree/server/',
+    repoNote: 'ICEP collaborative repository',
     category: 'Internship',
     summary:
       'A municipal service request management system supporting Citizen, Admin and Technician workflows, service requests, queries, complaints and status tracking.',
@@ -418,6 +422,8 @@ export const featuredProjects = [
     id: 'iamwithyou',
     title: 'IAmWithYou',
     context: 'Personal Project · Under Development',
+    repo: 'https://github.com/leagoshalang/IAmWithYou',
+    repoNote: 'Personal project repository',
     category: 'Personal',
     summary:
       'An AI-powered personal organiser designed to help users organise tasks, subtasks, goals, schedules and productivity. Under development and not deployed.',
