@@ -1,4 +1,4 @@
-import { FaEnvelope, FaGithub, FaHeart, FaLinkedinIn, FaArrowUp } from 'react-icons/fa';
+import { FaEnvelope, FaGithub, FaLinkedinIn, FaArrowUp } from 'react-icons/fa';
 import { profile, navItems } from '../data/portfolio.js';
 
 const Footer = () => {
@@ -89,12 +89,9 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-[#ddd6eb] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-10 pt-6 border-t border-[#ddd6eb]">
           <p className="text-[13px] text-ink-muted">
             &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
-          </p>
-          <p className="text-[13px] text-ink-muted inline-flex items-center gap-1.5">
-            Built with <FaHeart className="text-[#f28b8b]" size={12} /> using React &amp; Tailwind CSS
           </p>
         </div>
       </div>
